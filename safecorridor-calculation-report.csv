@@ -1,0 +1,85 @@
+﻿Section,Item,Value,Unit
+Project and calculation summary,Project,SafeCorridor AI – An Adaptive Road-Geometry and Pavement-Aware Speed Management System for Rural Highways,
+Project and calculation summary,Highway section,"Sample rural highway section – Curve C-01 (Illustrative proof-of-concept section, not a surveyed site)",
+Project and calculation summary,Report status,Software proof-of-concept – preliminary model-derived advisory values,
+Project and calculation summary,Selected pavement condition,Poor pavement (illustrative),
+Project and calculation summary,Recommended curve-entry advisory speed,65,km/h
+Project and calculation summary,Total approach corridor required,162.17,m
+Project and calculation summary,Approach distance check,INSUFFICIENT APPROACH DISTANCE – The available distance may not provide the assumed reaction and braking distance.,
+Project and calculation summary,Speed compliance status,YELLOW – CAUTION,
+Road geometry inputs,Curve radius (R) – user input,200,m
+Road geometry inputs,Curve length (L) – user input,180,m
+Road geometry inputs,Superelevation (e) – user input,0.06,decimal
+Road geometry inputs,Approach speed (V1) – user input,90,km/h
+Road geometry inputs,Available approach distance – user input,150,m
+Road geometry inputs,Selected deceleration (a) – assumed value,1.5,m/s²
+Road geometry inputs,Driver reaction time (t) – assumed value,2.5,s
+Pavement condition,Selected pavement condition,Poor pavement (illustrative),
+Pavement condition,Assumed side-friction factor used (f),0.12,decimal
+Pavement condition,Side-friction assumption – Dry pavement,0.4,decimal
+Pavement condition,Side-friction assumption – Wet pavement,0.18,decimal
+Pavement condition,Side-friction assumption – Poor pavement (illustrative),0.12,decimal
+Pavement condition,Note,"Side-friction values are demonstration assumptions, not measured road friction.",
+Calculated results,Theoretical curve speed,67.62,km/h
+Calculated results,Recommended curve-entry advisory speed,65,km/h
+Calculated results,Rounding policy,"Round down to 5 km/h, capped at approach speed (demonstration policy)",
+Calculated results,Approach speed,90,km/h
+Calculated results,Approach speed v1,25.00,m/s
+Calculated results,Recommended speed v2,18.06,m/s
+Calculated results,Speed reduction required,25,km/h
+Calculated results,Driver reaction distance,62.50,m
+Calculated results,Braking transition distance,99.67,m
+Calculated results,Total approach corridor,162.17,m
+Calculated results,Deceleration demand (a / g),0.153,decimal
+Approach distance check,Available approach distance,150.00,m
+Approach distance check,Required reaction + braking distance,162.17,m
+Approach distance check,Margin (available − required),-12.17,m
+Approach distance check,Result,INSUFFICIENT APPROACH DISTANCE – The available distance may not provide the assumed reaction and braking distance.,
+Approach distance check,Estimated speed at curve start with assumed reaction and deceleration,68.5,km/h
+Approach distance check,Deceleration needed to reach the advisory within the available distance,1.71,m/s²
+Advisory speed profile – zones,1. Approach Zone (illustrative),0.0 to 50.0 m; length 50.0 m; 90 km/h,
+Advisory speed profile – zones,2. Driver Reaction Zone (calculated),50.0 to 112.5 m; length 62.5 m; 90 km/h,
+Advisory speed profile – zones,3. Braking Transition Zone (calculated),112.5 to 212.2 m; length 99.7 m; 90 to 65 km/h,
+Advisory speed profile – zones,4. Curve Entry Zone (calculated),212.2 to 212.2 m; length 0.0 m; 65 km/h,
+Advisory speed profile – zones,5. Curve Zone (calculated),212.2 to 392.2 m; length 180.0 m; 65 km/h,
+Advisory speed profile – zones,6. Exit Zone (illustrative),392.2 to 492.2 m; length 100.0 m; 65 to 90 km/h,
+Advisory speed profile – points,First advisory point (reaction begins),90 km/h at 50.0 m (162.2 m before curve entry),
+Advisory speed profile – points,Braking start,90 km/h at 112.5 m (99.7 m before curve entry),
+Advisory speed profile – points,Braking profile passes 85 km/h,85 km/h at 135.0 m (77.2 m before curve entry),
+Advisory speed profile – points,Braking profile passes 80 km/h,80 km/h at 156.2 m (55.9 m before curve entry),
+Advisory speed profile – points,Braking profile passes 75 km/h,75 km/h at 176.2 m (36.0 m before curve entry),
+Advisory speed profile – points,Braking profile passes 70 km/h,70 km/h at 194.8 m (17.4 m before curve entry),
+Advisory speed profile – points,Advisory speed reached (65 km/h),65 km/h at 212.2 m (0.0 m before curve entry),
+Advisory speed profile – points,Curve entry point,65 km/h at 212.2 m (0.0 m before curve entry),
+Speed monitoring,Observed Vehicle Speed (Manual / Simulated Input),66,km/h
+Speed monitoring,Recommended curve advisory speed,65,km/h
+Speed monitoring,Speed difference (observed − advisory),+1,km/h
+Speed monitoring,Warning classification,YELLOW – CAUTION,
+Speed monitoring,Warning message,CAUTION: Vehicle speed is above the recommended advisory speed. Reduce speed before entering the curve.,
+Speed monitoring,Caution band (illustrative threshold),Above advisory by up to 10,km/h
+Speed monitoring,High-speed warning (illustrative threshold),Above advisory by more than 10,km/h
+Comparison with fixed baseline,"Conventional baseline advisory speed (fixed, dry assumption)",90,km/h
+Comparison with fixed baseline,Proposed adaptive advisory speed,65,km/h
+Comparison with fixed baseline,Difference (baseline − adaptive),25,km/h
+Comparison with fixed baseline,Classification against baseline,GREEN – WITHIN ADVISORY,
+Comparison with fixed baseline,Classification against adaptive advisory,YELLOW – CAUTION,
+Comparison with fixed baseline,Note,Illustrative software demonstration. The baseline is not necessarily an official speed limit.,
+Engineering assumptions,Assumption 1,"Theoretical curve speed uses the point-mass relationship V = √(127 × R × (e + f)), with V in km/h and R in metres.",
+Engineering assumptions,Assumption 2,"The recommended curve-entry advisory speed is V_rec = min(floor(V ÷ 5) × 5, approach speed). Rounding down to 5 km/h is a configurable demonstration policy, not a universal engineering standard.",
+Engineering assumptions,Assumption 3,"The side-friction factor for each pavement scenario is an assumed design value entered by the user. It is not measured road friction, and rainfall is not converted into a friction value.",
+Engineering assumptions,Assumption 4,Lateral side friction (used for the curve speed) is treated separately from longitudinal braking demand (evaluated from the selected deceleration).,
+Engineering assumptions,Assumption 5,Speeds are converted from km/h to m/s (v = V ÷ 3.6) before distances are calculated.,
+Engineering assumptions,Assumption 6,"The braking transition assumes constant deceleration on a level road grade: D_braking = (v₁² − v₂²) ÷ (2a), and v(x) = √(v₁² − 2ax) along it.",
+Engineering assumptions,Assumption 7,Reaction distance assumes constant approach speed during the reaction time: D_reaction = v₁ × t.,
+Engineering assumptions,Assumption 8,"Deceleration demand is a ÷ g with g = 9.81 m/s². It is a calculated demand, not measured available tyre–road friction.",
+Engineering assumptions,Assumption 9,"The first advisory point is taken to be at the start of the available approach distance, and braking is assumed to begin as soon as the reaction distance has been covered.",
+Engineering assumptions,Assumption 10,The approach lead-in zone (50 m) and the exit zone (100 m) are illustrative layout lengths. The exit speed profile is illustrative; no acceleration model is applied.,
+Engineering assumptions,Assumption 11,Warning thresholds for the speed-compliance states are illustrative demonstration settings and require field validation before real-world deployment.,
+Engineering assumptions,Assumption 12,"A conventional fixed advisory is modelled as one value set once from the dry-pavement assumption. It is a comparison baseline, not necessarily an official road speed limit.",
+Limitations and disclaimer,Limitation 1,"Software proof-of-concept for one rural highway curve. No roadside sensors, radar, cameras or live traffic data are connected.",
+Limitations and disclaimer,Limitation 2,The observed vehicle speed is a manual or simulated input for a single vehicle; it is not a sensor reading.,
+Limitations and disclaimer,Limitation 3,The system is an advisory and warning concept. It does not control or slow down vehicles.,
+Limitations and disclaimer,Limitation 4,"The calculated advisory speed is not an official statutory posted speed limit. Where a posted limit applies, the lower applicable speed is the one to follow, subject to local traffic regulations.",
+Limitations and disclaimer,Limitation 5,"Grade, sight distance, vehicle type, tyre condition, visibility, traffic and spiral transitions are not modelled.",
+Limitations and disclaimer,Limitation 6,"No crash, injury or field-test results are claimed, and no traffic simulation has been performed.",
+Limitations and disclaimer,Disclaimer,"SafeCorridor AI is a proposed road-safety decision-support and advisory prototype. Its calculated speeds are model-derived advisory values based on user-provided road geometry and assumed pavement parameters. They are not official statutory speed limits or certified engineering recommendations. Actual safe speeds depend on field conditions, vehicle characteristics, road design, visibility, weather, traffic, and other factors. The current prototype uses manual or simulated vehicle-speed inputs and has no live roadside sensor integration. Field measurements, engineering validation, and regulatory approval are required before real-world deployment.",
